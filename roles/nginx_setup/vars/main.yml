@@ -1,0 +1,4 @@
+---
+# vars file for nginx_setup
+web_server: nginx
+

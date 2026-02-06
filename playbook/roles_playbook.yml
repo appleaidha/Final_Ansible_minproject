@@ -1,0 +1,7 @@
+---
+- name: web server install
+  hosts: web_server
+  become: yes
+  roles:
+    - nginx_setup
+    - fire_d_setup

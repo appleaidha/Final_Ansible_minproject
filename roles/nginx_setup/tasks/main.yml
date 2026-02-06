@@ -1,0 +1,21 @@
+---
+# tasks file for nginx_setup
+- name: install nginx
+  yum:
+    name: "{{ web_server }}"
+    state: present
+  become: true
+
+- name: copy file
+  copy:
+    src: index.html
+    dest: /usr/share/nginx/html/index.html
+  become: true
+
+- name: service start
+  service:
+    name: "{{ web_server }}"
+    state: started
+    enabled: true
+  become: true
+

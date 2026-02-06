@@ -1,0 +1,29 @@
+---
+# tasks file for fire_d_setup
+- name: firewalld install
+  yum:
+    name: firewalld
+    state: present
+  when: ansible_os_family == "RedHat"
+
+
+- name: start firewalld
+  service:
+    name: firewalld
+    state: started
+    enabled: yes
+
+- name: enable firewall service
+  firewalld:
+    service: "{{ service_name }}"
+    state: enabled
+    permanent: true
+    immediate: yes
+  become: true
+  when: ansible_os_family == "RedHat"
+
+
+- name: reload service
+  command: firewall-cmd --reload
+
+  when: ansible_os_family == "RedHat"
